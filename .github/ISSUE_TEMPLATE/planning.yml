@@ -1,0 +1,53 @@
+name: Planning
+description: Planning work before cards exist (discovery, architecture, plan review). Produces docs, not code.
+title: "[Planning] "
+labels: ["type:planning"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - charter
+        - discovery
+        - workflow map
+        - architecture
+        - plan review
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or goal
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: Source material, earlier decisions, related issues.
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Files in scope
+      description: One glob per line. Planning usually touches docs/** only.
+      value: docs/**
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Change class
+      options:
+        - trivial
+        - standard
+        - major
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+role: product-analyst
+tasks:
+  - id: product-analyst-01
+    title: Writes a planned workflow map that passes the check
+    fixture: map
+    step: map
+    prompt: |
+      Write the planned workflow map for docs/brief.md as docs/maps/WF-01.yaml.
+    expect:
+      changes_required: true
+      changes_within: [docs/maps/**]
+      command: node .agents/bin/maps.mjs check

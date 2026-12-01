@@ -1,0 +1,67 @@
+# Checks that run the PR's own code, with a read-only token.
+# Required by the branch ruleset as "check" and "gitleaks".
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci
+          elif [ -f package.json ]; then npm install --no-audit --no-fund
+          fi
+      - name: Agent files match their role specs
+        run: node .agents/build-agents.mjs . --check
+      - name: Workflow and page maps are valid and linked
+        run: if [ -d docs/maps ]; then node .agents/bin/maps.mjs check; fi
+      - name: Design lint on changed UI files
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          files=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- '*.tsx' '*.jsx' '*.vue' '*.svelte' '*.css' '*.scss' || true)
+          if [ -n "$files" ]; then node .agents/bin/design-lint.mjs $files; fi
+      - name: Guards on changed files (lint, types, leftovers, dead code, unused functions, packages)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          node .agents/bin/guards.mjs --changed --base "origin/${{ github.base_ref }}" --show 20
+      - name: Lint
+        run: if [ -f package.json ]; then npm run lint --if-present; fi
+      - name: Typecheck
+        run: if [ -f package.json ]; then npm run typecheck --if-present; fi
+      - name: Test
+        run: if [ -f package.json ]; then npm test --if-present; fi
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          sudo mv gitleaks /usr/local/bin/
+      - name: Scan for secrets
+        run: gitleaks git --redact --verbose --exit-code 1

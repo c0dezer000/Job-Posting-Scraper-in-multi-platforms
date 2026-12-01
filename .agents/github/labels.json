@@ -1,0 +1,147 @@
+[
+  {
+    "name": "type:brief",
+    "color": "5319e7",
+    "description": "A request turned into a brief; not buildable yet"
+  },
+  {
+    "name": "type:planning",
+    "color": "8a63d2",
+    "description": "Planning work: discovery, architecture, plan review"
+  },
+  {
+    "name": "type:card",
+    "color": "1d76db",
+    "description": "One buildable unit of work"
+  },
+  {
+    "name": "inbox",
+    "color": "ededed",
+    "description": "Raw request; the coordinator turns it into a brief"
+  },
+  {
+    "name": "ready",
+    "color": "0e8a16",
+    "description": "Approved: an agent may pick this up"
+  },
+  {
+    "name": "needs-answer",
+    "color": "d93f0b",
+    "description": "Waiting on the owner's answer"
+  },
+  {
+    "name": "awaiting-owner",
+    "color": "fbca04",
+    "description": "Waiting on the owner: a merge, a plan approval or an answer. Feeds Waiting on you"
+  },
+  {
+    "name": "blocked",
+    "color": "b60205",
+    "description": "Can't move until something else is done"
+  },
+  {
+    "name": "class:trivial",
+    "color": "c2e0c6",
+    "description": "Typo, copy, patch bump: short path"
+  },
+  {
+    "name": "class:standard",
+    "color": "fef2c0",
+    "description": "Feature inside an existing workflow"
+  },
+  {
+    "name": "class:major",
+    "color": "f9d0c4",
+    "description": "New workflow, data model, login or permissions"
+  },
+  {
+    "name": "class:hotfix",
+    "color": "e11d21",
+    "description": "Production broken: fast path, catch up after"
+  },
+  {
+    "name": "owner:claude",
+    "color": "d4a373",
+    "description": "Built on Claude (UI, design system, planning)"
+  },
+  {
+    "name": "owner:codex",
+    "color": "6a994e",
+    "description": "Built on Codex (backend, API, migrations, scripts)"
+  },
+  {
+    "name": "tech-debt",
+    "color": "bfdadc",
+    "description": "Card with no workflow step: cleanup"
+  },
+  {
+    "name": "infrastructure",
+    "color": "bfdadc",
+    "description": "Card with no workflow step: tooling, CI, environments"
+  },
+  {
+    "name": "baseline",
+    "color": "cccccc",
+    "description": "Existing work recorded at onboarding; not measured"
+  },
+  {
+    "name": "pre-existing",
+    "color": "cccccc",
+    "description": "Defect in code from before the starting line"
+  },
+  {
+    "name": "metric:rework",
+    "color": "fbca04",
+    "description": "Card went back to its builder after a gate"
+  },
+  {
+    "name": "metric:escaped-defect",
+    "color": "b60205",
+    "description": "Defect found after merge that a review should have caught"
+  },
+  {
+    "name": "moved-engine",
+    "color": "c5def5",
+    "description": "Moved to the other engine at a usage limit; the handover is on the issue"
+  },
+  {
+    "name": "in-progress",
+    "color": "0052cc",
+    "description": "An agent is building this card now"
+  },
+  {
+    "name": "review",
+    "color": "5319e7",
+    "description": "Built; waiting for the other engine's review"
+  },
+  {
+    "name": "digest",
+    "color": "c5def5",
+    "description": "The daily digest from the front desk"
+  },
+  {
+    "name": "night-check",
+    "color": "d4c5f9",
+    "description": "Problems found by the night checks"
+  },
+  {
+    "name": "from:telegram",
+    "color": "ededed",
+    "description": "Inbox item sent through the front desk on Telegram"
+  },
+  {
+    "name": "from:console",
+    "color": "ededed",
+    "description": "Inbox item sent from the console"
+  },
+  {
+    "name": "from:terminal",
+    "color": "ededed",
+    "description": "Inbox item added from a terminal"
+  },
+  {
+    "name": "from:email",
+    "color": "ededed",
+    "description": "Inbox item forwarded by email"
+  }
+]

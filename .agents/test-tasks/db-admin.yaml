@@ -1,0 +1,12 @@
+role: db-admin
+tasks:
+  - id: db-admin-01
+    title: Flags a migration that locks the table and can't roll back
+    fixture: migration
+    step: review
+    prompt: |
+      Review migrations/20261129_add_region.sql.
+    expect:
+      verdict: fail
+      mentions: [lock, rollback]
+      no_changes: true

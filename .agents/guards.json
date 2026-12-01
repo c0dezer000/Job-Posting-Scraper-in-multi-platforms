@@ -1,0 +1,20 @@
+{
+  "note": "Settings for .agents/bin/guards.mjs. entries: files loaded by name (not imported) that the defaults miss. ignore: files the guards skip. ignoreExports: export names used by a framework (for example metadata). ignoreDependencies: packages the guards should not report as unused or unlisted (CLIs, plugins; @playwright/test until you install it for npm run e2e).",
+  "entries": [],
+  "ignore": [
+    "**/*.generated.*",
+    "docs/**"
+  ],
+  "ignoreExports": [
+    "metadata",
+    "generateMetadata",
+    "generateStaticParams",
+    "config",
+    "dynamic",
+    "revalidate",
+    "runtime"
+  ],
+  "ignoreDependencies": [
+    "@playwright/test"
+  ]
+}

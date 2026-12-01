@@ -1,0 +1,10 @@
+# Added by ai-workspace
+.env
+.env.local
+.env.*.local
+.claude/settings.local.json
+node_modules/
+.agents/out/
+seeds/out/
+test-results/
+playwright-report/

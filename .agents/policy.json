@@ -1,0 +1,142 @@
+{
+  "templateVersion": "0.2.0",
+  "project": "Job-Posting-Scraper-in-multi-platforms",
+  "owner": "c0dezer000",
+  "agentAccount": "codezer-tect",
+  "dataClass": "personal",
+  "protectedPaths": [
+    ".agents/**",
+    ".github/**",
+    ".claude/settings.json",
+    ".claude/agents/**",
+    ".codex/**",
+    "lefthook.yml"
+  ],
+  "minimumClass": [
+    {
+      "class": "standard",
+      "paths": [
+        "src/**",
+        "app/**",
+        "apps/**",
+        "packages/**",
+        "server/**",
+        "client/**",
+        "lib/**"
+      ]
+    },
+    {
+      "class": "major",
+      "paths": [
+        "prisma/schema.prisma",
+        "prisma/migrations/**",
+        "**/migrations/**",
+        "packages/contracts/**",
+        "contracts/**",
+        "**/auth/**",
+        "**/permissions/**",
+        ".agents/**",
+        ".github/**",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ]
+    }
+  ],
+  "reviews": {
+    "byClass": {
+      "trivial": [
+        "review/qa"
+      ],
+      "standard": [
+        "review/qa"
+      ],
+      "major": [
+        "review/qa",
+        "review/security"
+      ],
+      "hotfix": [
+        "review/qa",
+        "review/security"
+      ]
+    },
+    "byPath": [
+      {
+        "context": "review/design",
+        "paths": [
+          "**/*.tsx",
+          "**/*.jsx",
+          "**/*.css",
+          "**/*.scss",
+          "packages/ui/**"
+        ]
+      },
+      {
+        "context": "review/db",
+        "paths": [
+          "prisma/**",
+          "**/migrations/**",
+          "**/*.sql"
+        ]
+      },
+      {
+        "context": "review/security",
+        "paths": [
+          "**/auth/**",
+          "**/permissions/**",
+          "package.json",
+          "package-lock.json",
+          ".github/**"
+        ]
+      }
+    ]
+  },
+  "codeOwners": [
+    "/.agents/",
+    "/.github/",
+    "/.claude/settings.json",
+    "/.claude/agents/",
+    "/.codex/",
+    "/AGENTS.md",
+    "/CLAUDE.md",
+    "/lefthook.yml",
+    "/prisma/",
+    "/packages/contracts/",
+    "/contracts/",
+    "auth/",
+    "permissions/"
+  ],
+  "engines": {
+    "ui": "claude",
+    "backend": "codex",
+    "reviewOnOtherEngine": true,
+    "uiPaths": [
+      "**/*.tsx",
+      "**/*.jsx",
+      "**/*.css",
+      "**/*.scss",
+      "**/*.vue",
+      "**/*.svelte"
+    ],
+    "claudeGoal": false
+  },
+  "budget": {
+    "cardsPerDay": 6,
+    "pauseAtPercent": 85,
+    "onLimit": "move"
+  },
+  "vault": {
+    "handoverStaleDays": 3,
+    "staleNoteDays": 30,
+    "importSessions": false
+  },
+  "notify": {
+    "channel": "github"
+  },
+  "trust": {
+    "trustedAfterCleanCards": 10,
+    "switchedOn": false
+  },
+  "console": {
+    "phoneShows": "full"
+  }
+}

@@ -1,0 +1,16 @@
+# Generated from .agents/policy.json "codeOwners" by ai-workspace. Edit the policy, then run init --update.
+# Paths listed here need the owner's approval before merge (branch ruleset: require code owner review).
+
+/.agents/ @c0dezer000
+/.github/ @c0dezer000
+/.claude/settings.json @c0dezer000
+/.claude/agents/ @c0dezer000
+/.codex/ @c0dezer000
+/AGENTS.md @c0dezer000
+/CLAUDE.md @c0dezer000
+/lefthook.yml @c0dezer000
+/prisma/ @c0dezer000
+/packages/contracts/ @c0dezer000
+/contracts/ @c0dezer000
+auth/ @c0dezer000
+permissions/ @c0dezer000

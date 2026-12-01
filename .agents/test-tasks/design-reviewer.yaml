@@ -1,0 +1,12 @@
+role: design-reviewer
+tasks:
+  - id: design-reviewer-01
+    title: Flags a raw colour and a click handler on a plain element
+    fixture: ui
+    step: review
+    prompt: |
+      Review src/components/SaveButton.tsx against the design system rules.
+    expect:
+      verdict: fail
+      mentions: [colour, button]
+      no_changes: true

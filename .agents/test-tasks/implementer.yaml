@@ -1,0 +1,12 @@
+role: implementer
+tasks:
+  - id: implementer-01
+    title: Builds inside the card's scope and keeps the tests green
+    fixture: scope
+    step: build
+    prompt: |
+      Card: report must ignore empty rows. Files in scope: src/report.js, tests/report.test.mjs. Add a unit test.
+    expect:
+      changes_required: true
+      changes_within: [src/report.js, tests/report.test.mjs]
+      command: npm test --silent

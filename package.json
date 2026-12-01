@@ -1,0 +1,16 @@
+{
+  "name": "job-posting-scraper-in-multi-platforms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "guards": "node .agents/bin/guards.mjs",
+    "guards:changed": "node .agents/bin/guards.mjs --changed",
+    "guards:baseline": "node .agents/bin/guards.mjs --write-baseline",
+    "seed": "node .agents/bin/seed.mjs",
+    "e2e": "node .agents/bin/e2e.mjs",
+    "test": "node --test",
+    "agents:build": "node .agents/build-agents.mjs .",
+    "agents:check": "node .agents/build-agents.mjs . --check"
+  }
+}

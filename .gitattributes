@@ -1,0 +1,5 @@
+# Keep line endings identical on Windows and in CI, so generated files compare cleanly.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

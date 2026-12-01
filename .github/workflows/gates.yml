@@ -1,0 +1,51 @@
+# Card, class and review gates.
+# Runs from the default branch (pull_request_target and status events), so a PR
+# can't change these rules to pass them. It never checks out or runs PR code:
+# it reads PR metadata through the API and posts commit statuses that the
+# branch ruleset requires: "gate/card-and-class" and "gate/reviews".
+name: gates
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  status:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: gates-${{ github.event.pull_request.number || github.event.sha }}
+  cancel-in-progress: false
+
+jobs:
+  card-and-class:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node .agents/gates/card-and-class.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node .agents/gates/review-gate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

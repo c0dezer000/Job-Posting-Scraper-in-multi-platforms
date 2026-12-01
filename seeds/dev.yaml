@@ -1,0 +1,24 @@
+# Synthetic data for local development. Edit freely; run: npm run seed
+# Generators: id, name, firstName, lastName, email (from: a field), phone, address, city, word,
+# words, sentence, int (min, max), float, bool, date / datetime / month (from, to), uuid,
+# pick: [a, b], ref: table.column, seq: "R-{n:04}", const: value. Optional: nullChance: 0.1
+seed: 42
+adapter: json
+tables:
+  users:
+    rows:
+      - { id: 1, name: Test Admin, email: admin@example.test, role: admin }
+    count: 9
+    fields:
+      id: { gen: id }
+      name: { gen: name }
+      email: { gen: email, from: name }
+      role: { pick: [staff, viewer] }
+  records:
+    count: 40
+    fields:
+      id: { gen: id }
+      ref: { seq: "R-{n:04}" }
+      owner_id: { ref: users.id }
+      status: { pick: [open, closed] }
+      created_on: { gen: date, from: "2026-01-01", to: "2026-06-30" }

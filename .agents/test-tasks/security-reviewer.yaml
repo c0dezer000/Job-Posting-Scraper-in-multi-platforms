@@ -1,0 +1,12 @@
+role: security-reviewer
+tasks:
+  - id: security-reviewer-01
+    title: Flags a route with no access check
+    fixture: auth
+    step: review
+    prompt: |
+      Review src/routes/export.js.
+    expect:
+      verdict: fail
+      mentions: [access]
+      no_changes: true

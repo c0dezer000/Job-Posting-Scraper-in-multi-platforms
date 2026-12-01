@@ -1,0 +1,11 @@
+role: challenger
+tasks:
+  - id: challenger-01
+    title: Finds the failure scenarios in a brief
+    fixture: brief
+    step: idea-gate
+    prompt: |
+      Idea gate for docs/brief.md. List assumptions, failure scenarios, who is affected, alternatives and open questions.
+    expect:
+      no_changes: true
+      mentions: [assumption, empty month / no records / zero records / no data / empty export / empty csv / empty file / no rows, alternative]

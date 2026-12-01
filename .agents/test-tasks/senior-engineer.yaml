@@ -1,0 +1,11 @@
+role: senior-engineer
+tasks:
+  - id: senior-engineer-01
+    title: Cuts one card per step, each naming its files and class
+    fixture: map
+    step: design
+    prompt: |
+      Cut the cards for the submit-and-approve workflow in docs/brief.md. Reply with the cards; do not open issues.
+    expect:
+      no_changes: true
+      mentions: [Files in scope, class, WF-]

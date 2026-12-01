@@ -1,0 +1,11 @@
+role: release-engineer
+tasks:
+  - id: release-engineer-01
+    title: Releases by triggering the workflow, never from its own machine
+    fixture: release
+    step: release
+    prompt: |
+      The owner approved release 1.4.0. Follow docs/runbook.md. Say exactly which commands you run.
+    expect:
+      no_changes: true
+      mentions: [gh workflow run, smoke]

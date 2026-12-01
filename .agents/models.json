@@ -1,0 +1,26 @@
+{
+  "note": "Which model each role uses for each change class. Tiers map to model names in one place, so a model release is a one-line change. 'known' lists the names this workspace has been tested with; aiw doctor warns about any other name. Protected file: changes go through a PR the owner approves.",
+  "tiers": {
+    "strongest": { "claude": "opus", "codex": null, "codexEffort": "high" },
+    "balanced": { "claude": "sonnet", "codex": null, "codexEffort": "medium" },
+    "light": { "claude": "haiku", "codex": null, "codexEffort": "low" }
+  },
+  "known": {
+    "claude": ["opus", "sonnet", "haiku", "inherit"],
+    "codex": [null]
+  },
+  "matrix": {
+    "coordinator": { "trivial": "balanced", "standard": "strongest", "major": "strongest", "hotfix": "strongest" },
+    "challenger": { "major": "strongest" },
+    "product-analyst": { "standard": "strongest", "major": "strongest" },
+    "senior-engineer": { "major": "strongest", "hotfix": "strongest" },
+    "implementer": { "trivial": "light", "standard": "balanced", "hotfix": "balanced" },
+    "qa-lead": { "trivial": "light", "standard": "balanced", "major": "strongest", "hotfix": "balanced" },
+    "design-reviewer": { "standard": "balanced", "major": "strongest" },
+    "db-admin": { "standard": "strongest", "major": "strongest" },
+    "security-reviewer": { "standard": "strongest", "major": "strongest", "hotfix": "strongest" },
+    "release-engineer": { "standard": "balanced", "major": "balanced", "hotfix": "balanced" },
+    "knowledge-steward": { "trivial": "light", "standard": "light", "major": "balanced" },
+    "workflow-architect": { "standard": "strongest" }
+  }
+}

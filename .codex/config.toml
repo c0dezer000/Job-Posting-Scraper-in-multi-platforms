@@ -1,0 +1,18 @@
+# Project settings for Codex. Codex loads this file only after you trust the project.
+# Protected path: changes go through the owner (see .github/CODEOWNERS).
+
+# Work inside the project folder; ask before going beyond it.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+# No network from commands by default. Codex asks when a command needs it (e.g. npm install).
+network_access = false
+
+[agents]
+# How many subagents one Codex session may run at once.
+max_concurrent_threads_per_session = 4
+
+# Read-only roles (challenger, reviewers) must run in a read-only session:
+#   codex exec --sandbox read-only "Spawn the challenger agent. ..."
+# A custom agent file can't make itself read-only; it inherits the parent session's sandbox.

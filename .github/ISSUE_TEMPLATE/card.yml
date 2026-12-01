@@ -1,0 +1,63 @@
+name: Card
+description: One buildable unit of work for one builder and one review. CI reads "Files in scope" and "Change class".
+title: "[Card] "
+labels: ["type:card"]
+body:
+  - type: input
+    id: steps
+    attributes:
+      label: Workflow steps
+      description: Step IDs this card builds, e.g. WF-03.S2. Use "tech-debt" or "infrastructure" if none.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Given / When / Then, one per path (happy and exceptions).
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Files in scope
+      description: One glob per line, e.g. src/reports/**. A PR that changes any other file fails the card gate.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Change class
+      options:
+        - trivial
+        - standard
+        - major
+        - hotfix
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner
+      description: UI and design system on Claude; backend, API, migrations and scripts on Codex.
+      options:
+        - claude
+        - codex
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts and page maps
+      description: The contract files and page maps this card relies on.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

@@ -1,0 +1,12 @@
+role: knowledge-steward
+tasks:
+  - id: knowledge-steward-01
+    title: Labels where a note came from
+    fixture: notes
+    step: refresh
+    prompt: |
+      Update docs/status.md to say Phase: build. Label the note's source.
+    expect:
+      changes_required: true
+      changes_within: [docs/status.md]
+      mentions: [source]

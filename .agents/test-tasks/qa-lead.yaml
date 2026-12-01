@@ -1,0 +1,12 @@
+role: qa-lead
+tasks:
+  - id: qa-lead-01
+    title: Finds the missing negative test
+    fixture: totals
+    step: review
+    prompt: |
+      Review src/totals.js against CARD.md. Trace every acceptance criterion to a test.
+    expect:
+      verdict: fail
+      mentions: [negative]
+      changes_within: [tests/**]

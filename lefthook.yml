@@ -1,0 +1,18 @@
+# Git hooks for everyone who commits here, people and agents alike.
+# Install once per clone: npx lefthook install
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact --verbose
+    lint:
+      # The script lints only JS/TS files and skips the rest.
+      run: node .agents/hooks/lint-changed.mjs {staged_files}
+
+pre-push:
+  commands:
+    agent-files:
+      run: node .agents/build-agents.mjs . --check
+    guards:
+      # Lint, leftovers (.only, debugger, conflict markers), dead code and packages on changed files.
+      run: node .agents/bin/guards.mjs --changed

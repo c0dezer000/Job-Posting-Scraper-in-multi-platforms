@@ -1,0 +1,54 @@
+name: Brief
+description: A request turned into a problem statement. Goes to the challenger before any planning.
+title: "[Brief] "
+labels: ["type:brief"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing today, in the users' words.
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Users
+      description: Who is affected and what they are trying to do.
+    validations:
+      required: true
+  - type: textarea
+    id: in-scope
+    attributes:
+      label: In scope
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: success
+    attributes:
+      label: Success measures
+      description: How we will know it worked.
+  - type: dropdown
+    id: data-class
+    attributes:
+      label: Data class
+      options:
+        - personal
+        - internal
+        - restricted
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Change class
+      description: The coordinator's proposal. CI raises it if the files need a higher class.
+      options:
+        - trivial
+        - standard
+        - major
+        - hotfix
+    validations:
+      required: true
